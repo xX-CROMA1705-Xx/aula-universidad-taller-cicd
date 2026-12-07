@@ -1,0 +1,52 @@
+name: 🔎 Code Safety
+run-name: Code Safety for ${{ github.ref }} on ${{ github.event_name }}
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check-linter:
+    name: Ruff lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-python-uv
+      - run: uv run ruff check .
+      - if: always()
+        uses: ./.github/actions/minimize-uv-cache
+
+  check-formatter:
+    name: Ruff format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-python-uv
+      - run: uv run ruff format --check .
+      - if: always()
+        uses: ./.github/actions/minimize-uv-cache
+
+  check-type-safety:
+    name: Pyright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-python-uv
+      - run: uv run pyright
+      - if: always()
+        uses: ./.github/actions/minimize-uv-cache
+
+  run-unit-tests:
+    name: Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-python-uv
+      - run: uv run pytest
+      - if: always()
+        uses: ./.github/actions/minimize-uv-cache
