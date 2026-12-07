@@ -5,6 +5,7 @@
 This repository contains a very simple web service that simulates rolling a die by generating a random number. The main purpose of this project is to help you practice and understand key concepts of Continuous Integration (CI) and Continuous Deployment (CD). Throughout this workshop, you will explore how to set up a CI/CD pipeline with GitHub Actions for code quality checks, deliver the image to DockerHub and deploy to Render.
 
 - **Workshop slides**: [View the slides](https://docs.google.com/presentation/d/17neLk6ssM7UQ9Pdps_acDprkiNpDgS43Ql9k1R6lwus/edit?usp=sharing)
+- **This deployment**: [Swagger documentation](https://dani-dice-cicd.onrender.com/docs), [Docker Hub image](https://hub.docker.com/r/xxcroma69xx/xx-croma1705-xx), and [GitHub Actions runs](https://github.com/xX-CROMA1705-Xx/aula-universidad-taller-cicd/actions/workflows/deploy.yml).
 - **Workshop example**: [Swagger documentation](https://simple-service-wvoo.onrender.com/docs)
   _Note: Render will spin down the service if it doesn't receive requests for the last 15 minutes. For more details, check [this page](https://render.com/docs/free#spinning-down-on-idle)._
 
