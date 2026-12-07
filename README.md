@@ -5,7 +5,8 @@
 This repository contains a very simple web service that simulates rolling a die by generating a random number. The main purpose of this project is to help you practice and understand key concepts of Continuous Integration (CI) and Continuous Deployment (CD). Throughout this workshop, you will explore how to set up a CI/CD pipeline with GitHub Actions for code quality checks, deliver the image to DockerHub and deploy to Render.
 
 - **Workshop slides**: [View the slides](https://docs.google.com/presentation/d/17neLk6ssM7UQ9Pdps_acDprkiNpDgS43Ql9k1R6lwus/edit?usp=sharing)
-- **Deployed service**: [https://simple-service-wvoo.onrender.com](https://simple-service-wvoo.onrender.com)
+- **This deployment**: [Swagger documentation](https://dani-dice-cicd.onrender.com/docs), [Docker Hub image](https://hub.docker.com/r/xxcroma69xx/xx-croma1705-xx), and [GitHub Actions runs](https://github.com/xX-CROMA1705-Xx/aula-universidad-taller-cicd/actions/workflows/deploy.yml).
+- **Workshop example**: [Swagger documentation](https://simple-service-wvoo.onrender.com/docs)
   _Note: Render will spin down the service if it doesn't receive requests for the last 15 minutes. For more details, check [this page](https://render.com/docs/free#spinning-down-on-idle)._
 
 ## Table of Contents
@@ -20,6 +21,7 @@ This repository contains a very simple web service that simulates rolling a die 
     - [Formatter](#formatter)
     - [Static type checker](#static-type-checker)
     - [Tests](#tests)
+  - [GitHub Actions](#github-actions)
   - [Deployment](#deployment)
     - [Docker and Docker Hub](#docker-and-docker-hub)
     - [Deploying the Docker Image to Render](#deploying-the-docker-image-to-render)
@@ -73,7 +75,7 @@ uv remove (--group dev) <package_name>
 Run the application:
 
 ```sh
-PYTHONPATH=app uv run uvicorn main:app --port 8000 --reload
+uv run uvicorn app.main:app --port 8000 --reload
 ```
 
 ## Code quality
@@ -121,6 +123,23 @@ Run all tests:
 ```sh
 uv run pytest
 ```
+
+## GitHub Actions
+
+[Code Safety](.github/workflows/code-safety.yml) runs Ruff lint and format checks,
+Pyright, and Pytest on pull requests targeting `main`. The
+[Deploy workflow](.github/workflows/deploy.yml) runs those same checks on
+`main` before publishing the image to Docker Hub and triggering Render.
+
+In the repository's **Settings → Secrets and variables → Actions**, configure:
+
+- Variable `DOCKERHUB_USERNAME`: `xxcroma69xx`.
+- Secret `DOCKERHUB_TOKEN`: a Docker Hub personal access token with read and write access.
+- Secret `DEPLOY_WEBHOOK_URL`: the deploy hook URL from the Render service settings.
+
+For the first deployment, publish the image once, then create the Render
+service with `docker.io/xxcroma69xx/xx-croma1705-xx:latest`. Once the secrets
+are set, run **Deploy** from `main` and check the service's `/docs` endpoint.
 
 ## Deployment
 
@@ -187,14 +206,13 @@ uv run pytest
 Install hooks:
 
 ```sh
-pre-commit install
+uv run pre-commit install
 ```
 
 Test pre-commit hooks while configuring them:
 
 ```sh
-pre-commit install
-pre-commit run
+uv run pre-commit run --all-files
 ```
 
 ## Github Actions Extra: Running GitHub Actions Locally with Act

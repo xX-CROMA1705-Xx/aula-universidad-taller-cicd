@@ -1,0 +1,14 @@
+name: Setup Python and uv
+description: Install uv, Python, and the project dependencies
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv and Python
+      uses: astral-sh/setup-uv@v10.4.0
+      with:
+        enable-cache: true
+
+    - name: Install project dependencies
+      run: uv sync --locked --all-groups
+      shell: bash
